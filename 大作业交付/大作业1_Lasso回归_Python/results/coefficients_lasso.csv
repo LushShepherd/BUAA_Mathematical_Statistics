@@ -1,0 +1,7 @@
+feature,coefficient_standardized,coefficient_original_scale,selected_by_lasso
+intercept,124.89755490848586,132.84732018158286,True
+frequency_hz,-4.150076026444603,-0.0013212247718234276,True
+attack_angle_deg,-2.215663750321071,-0.3707898383743086,True
+chord_length_m,-3.1987135716441344,-33.951858447680806,True
+free_stream_velocity_ms,1.471610099944847,0.09447238978588172,True
+suction_side_displacement_thickness_m,-2.0835327650446454,-159.07905146251363,True

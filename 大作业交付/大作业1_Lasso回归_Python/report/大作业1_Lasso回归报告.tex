@@ -1,0 +1,141 @@
+\documentclass[UTF8,12pt]{ctexart}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{float}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\title{\textbf{大作业1：Lasso回归在翼型自噪声声压预测中的应用}}
+\author{姓名：\underline{\hspace{3cm}} \quad 学号：\underline{\hspace{3cm}}}
+\date{2026年6月16日}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+课程 & 数理统计II \\
+实现语言 & Python \\
+统计方法 & Lasso回归 \\
+数据来源 & UCI Machine Learning Repository: Airfoil Self-Noise \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{研究背景与问题定义}
+
+翼型自噪声是航空器、风扇叶片和风力机叶片设计中的重要声学指标。Airfoil Self-Noise数据集来自NASA对NACA 0012翼型在消声风洞中的气动与声学实验，具有明确的航空工程背景。本文将频率、攻角、弦长、自由来流速度和吸力面位移厚度作为解释变量，以缩放声压级作为响应变量，建立具有变量选择能力的Lasso回归模型。
+
+本文的目标是：在可解释的线性模型框架下预测翼型声压级，并观察$L_1$惩罚对变量系数的压缩效果。由于真实气动声学关系可能存在非线性，本报告将Lasso结果作为可解释统计建模基线，而不把系数解释为严格因果效应。
+
+\section{数据说明}
+
+原始数据共1503条样本，包含5个输入变量和1个连续输出变量，无缺失值。本文保留原始数据文件\verb|airfoil_self_noise_raw.dat|，并将其整理为\verb|data/airfoil_lasso.csv|用于复现实验。
+
+\begin{table}[H]
+\centering
+\caption{变量说明}
+\begin{tabular}{lll}
+\toprule
+变量名 & 含义 & 单位 \\
+\midrule
+frequency\_hz & 频率 & Hz \\
+attack\_angle\_deg & 攻角 & degree \\
+chord\_length\_m & 弦长 & m \\
+free\_stream\_velocity\_ms & 自由来流速度 & m/s \\
+suction\_side\_displacement\_thickness\_m & 吸力面位移厚度 & m \\
+scaled\_sound\_pressure\_db & 缩放声压级 & dB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+数据集引用为：Brooks, T., Pope, D., \& Marcolini, M. (1989). Airfoil Self-Noise [Dataset]. UCI Machine Learning Repository. \url{https://doi.org/10.24432/C5VW2C}.
+
+\section{方法原理}
+
+Lasso回归在普通最小二乘的平方误差损失上加入$L_1$惩罚。本文使用的目标函数为
+\[
+\min_{\beta_0,\beta}
+\frac{1}{2n}\left\|y-\beta_0-X\beta\right\|_2^2
+\;+\;
+\lambda\sum_{j=1}^{p}|\beta_j|.
+\]
+
+其中$\lambda$控制稀疏化强度。$\lambda$越大，系数被压缩得越强，部分变量的系数可能被压缩为0。实验中所有输入变量仅使用训练集均值和标准差进行标准化，避免测试集信息泄露。模型通过坐标下降法求解，每次更新一个变量的系数，并使用软阈值算子完成$L_1$惩罚下的闭式更新。
+
+\section{实验设计}
+
+实验采用固定随机种子20260616，将样本划分为80\%训练集和20\%测试集。训练集内部使用5折交叉验证选择$\lambda$。候选$\lambda$取0.001到2.5之间的45个几何网格值，最终选择交叉验证平均RMSE最小的参数。
+
+\begin{table}[H]
+\centering
+\caption{实验设置}
+\begin{tabular}{ll}
+\toprule
+项目 & 设置 \\
+\midrule
+训练/测试划分 & 80\% / 20\% \\
+随机种子 & 20260616 \\
+交叉验证 & 训练集内部5折 \\
+候选$\lambda$ & 0.001到2.5的几何网格，共45个 \\
+最终$\lambda$ & 0.004955 \\
+评价指标 & RMSE, MAE, $R^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{结果与分析}
+
+\begin{table}[H]
+\centering
+\caption{Lasso回归预测性能}
+\begin{tabular}{lrrrr}
+\toprule
+数据集 & RMSE & MAE & $R^2$ & $\lambda$ \\
+\midrule
+训练集 & 4.7625 & 3.6846 & 0.5222 & 0.004955 \\
+测试集 & 4.9798 & 3.8497 & 0.4817 & 0.004955 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+测试集RMSE约为4.98 dB，说明线性Lasso模型能够捕捉相当一部分声压级变化，但数据中仍存在非线性气动声学关系。从训练集和测试集误差看，二者差距不大，模型没有表现出明显过拟合。
+
+\begin{longtable}{lrrc}
+\caption{Lasso模型系数}\\
+\toprule
+变量 & 标准化系数 & 原尺度系数 & 是否保留 \\
+\midrule
+\endfirsthead
+\toprule
+变量 & 标准化系数 & 原尺度系数 & 是否保留 \\
+\midrule
+\endhead
+intercept & 124.8976 & 132.8473 & 是 \\
+frequency\_hz & -4.1501 & -0.0013 & 是 \\
+attack\_angle\_deg & -2.2157 & -0.3708 & 是 \\
+chord\_length\_m & -3.1987 & -33.9519 & 是 \\
+free\_stream\_velocity\_ms & 1.4716 & 0.0945 & 是 \\
+suction\_side\_displacement\_thickness\_m & -2.0835 & -159.0791 & 是 \\
+\bottomrule
+\end{longtable}
+
+标准化系数表明，在该线性模型和样本分布下，频率、攻角、弦长和吸力面位移厚度与声压级呈负相关，自由来流速度与声压级呈正相关。由于最终$\lambda$较小，所有5个输入变量都被模型保留，说明这些变量在当前数据和线性建模框架下均包含预测信息。
+
+\section{结论}
+
+本文完成了从公开航空声学数据到Lasso回归建模、交叉验证选参和测试集评价的完整流程。模型在测试集上的$R^2$约为0.482，能作为声压级预测的可解释基线。若进一步提高预测精度，可考虑加入非线性特征、交互项或使用广义加性模型、树模型等方法，但这些方法会降低线性系数解释的直接性。
+
+\section{复现说明}
+
+进入\verb|大作业1_Lasso回归_Python|目录后执行：
+\[
+\verb|python src/run_lasso_airfoil.py|
+\]
+脚本会读取\verb|data/airfoil_lasso.csv|，并重写\verb|results|目录下的交叉验证结果、模型系数、预测值和评价指标CSV文件。
+
+\end{document}

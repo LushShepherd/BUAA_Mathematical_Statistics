@@ -1,0 +1,161 @@
+\documentclass[UTF8,12pt]{ctexart}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{float}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\title{\textbf{大作业2：Logistic回归在翼型高噪声状态识别中的应用}}
+\author{姓名：\underline{\hspace{3cm}} \quad 学号：\underline{\hspace{3cm}}}
+\date{2026年6月16日}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+课程 & 数理统计II \\
+实现语言 & Matlab \\
+统计方法 & Logistic回归 \\
+数据来源 & UCI Machine Learning Repository: Airfoil Self-Noise \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{研究背景与问题定义}
+
+在翼型气动声学分析中，除了预测连续声压级，也常需要判断某个工况是否进入高噪声状态。本文基于Airfoil Self-Noise数据集，将缩放声压级不低于125 dB的样本定义为高噪声样本，建立Logistic回归模型估计不同翼型工况下出现高噪声的概率。
+
+该问题对应课程大作业中的Logistic回归主题。与连续回归任务相比，二分类建模更贴近工程中的风险识别和阈值报警场景。
+
+\section{数据与标签构造}
+
+原始数据来自NASA风洞气动声学实验，共1503条样本、5个输入变量和1个连续声压级输出变量，无缺失值。本文构造二分类标签：
+\[
+high\_noise =
+\begin{cases}
+1, & scaled\_sound\_pressure\_db \ge 125,\\
+0, & scaled\_sound\_pressure\_db < 125.
+\end{cases}
+\]
+
+采用125 dB作为阈值后，正类比例为0.5396，类别分布较为均衡，适合使用accuracy、recall、specificity和AUC等指标进行综合评价。
+
+\begin{table}[H]
+\centering
+\caption{变量说明}
+\begin{tabular}{lll}
+\toprule
+变量名 & 含义 & 单位 \\
+\midrule
+frequency\_hz & 频率 & Hz \\
+attack\_angle\_deg & 攻角 & degree \\
+chord\_length\_m & 弦长 & m \\
+free\_stream\_velocity\_ms & 自由来流速度 & m/s \\
+suction\_side\_displacement\_thickness\_m & 吸力面位移厚度 & m \\
+high\_noise & 是否高噪声 & 0/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+数据集引用为：Brooks, T., Pope, D., \& Marcolini, M. (1989). Airfoil Self-Noise [Dataset]. UCI Machine Learning Repository. \url{https://doi.org/10.24432/C5VW2C}.
+
+\section{方法原理}
+
+Logistic回归假设高噪声概率满足
+\[
+P(y=1|x)=\frac{1}{1+\exp[-(\beta_0+x^\top\beta)]}.
+\]
+
+模型通过最小化二分类交叉熵估计参数：
+\[
+L(\beta_0,\beta)=
+-\frac{1}{n}\sum_{i=1}^{n}
+\left[y_i\log p_i+(1-y_i)\log(1-p_i)\right].
+\]
+
+为提高数值稳定性，Matlab源码中对非截距项加入很小的$L_2$项，$\lambda=10^{-4}$。参数估计采用Newton/IRLS迭代，停止阈值为$10^{-8}$。所有输入变量仅使用训练集均值和标准差进行标准化，避免测试集信息泄露。
+
+\section{实验设计}
+
+\begin{table}[H]
+\centering
+\caption{实验设置}
+\begin{tabular}{ll}
+\toprule
+项目 & 设置 \\
+\midrule
+训练/测试划分 & 80\% / 20\% \\
+随机种子 & 20260616 \\
+输入处理 & 训练集标准化，并将同一变换应用于测试集 \\
+分类阈值 & 预测概率$\ge 0.5$判为高噪声 \\
+评价指标 & Accuracy, Precision, Recall, Specificity, F1, AUC \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{结果与分析}
+
+\begin{table}[H]
+\centering
+\caption{Logistic回归分类性能}
+\begin{tabular}{lrrrrrr}
+\toprule
+数据集 & Accuracy & Precision & Recall & Specificity & F1 & AUC \\
+\midrule
+训练集 & 0.7929 & 0.8021 & 0.8182 & 0.7631 & 0.8101 & 0.8656 \\
+测试集 & 0.7342 & 0.7441 & 0.7716 & 0.6906 & 0.7576 & 0.8363 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+测试集accuracy约为0.734，AUC约为0.836，说明Logistic回归对高噪声状态具有较好的排序识别能力。测试集recall为0.7716，高于specificity 0.6906，表示模型更倾向于识别高噪声样本，在工程报警场景中通常是较可接受的倾向。
+
+\begin{table}[H]
+\centering
+\caption{测试集混淆矩阵}
+\begin{tabular}{lrr}
+\toprule
+实际类别 & 预测高噪声 & 预测非高噪声 \\
+\midrule
+实际高噪声 & 125 & 37 \\
+实际非高噪声 & 43 & 96 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Logistic模型系数}
+\begin{tabular}{lrr}
+\toprule
+变量 & 标准化系数 & 原尺度系数 \\
+\midrule
+intercept & 0.1803 & 3.8677 \\
+frequency\_hz & -1.7687 & -0.0006 \\
+attack\_angle\_deg & -1.3348 & -0.2241 \\
+chord\_length\_m & -1.3764 & -14.6950 \\
+free\_stream\_velocity\_ms & 0.5568 & 0.0357 \\
+suction\_side\_displacement\_thickness\_m & -0.4093 & -31.2670 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+从标准化系数看，自由来流速度为正，表示在其他变量保持相同线性模型条件下，速度提高会增加高噪声概率；频率、攻角、弦长和吸力面位移厚度为负，反映出该数据集内高噪声区域的统计分布特征。由于Logistic回归是线性分类模型，这些解释应理解为条件相关关系，而非直接因果结论。
+
+\section{结论}
+
+本文将连续声压级转化为工程上更直接的高噪声识别任务，并用Matlab从零实现Logistic回归训练、预测和指标计算。结果显示，简单线性分类模型已经能提供可解释且稳定的分类基线。若希望进一步提高分类性能，可尝试非线性特征、交互项或更复杂的分类器；若工程上更重视漏报风险，也可以下调0.5的概率阈值以提高recall。
+
+\section{复现说明}
+
+进入\verb|大作业2_Logistic回归_Matlab|目录，在Matlab中执行：
+\[
+\verb|run('src/run_logistic_airfoil.m')|
+\]
+脚本会读取\verb|data/airfoil_logistic.csv|，并重写\verb|results|目录下的模型系数、预测概率和评价指标CSV文件。
+
+\end{document}

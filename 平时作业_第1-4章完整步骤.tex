@@ -1,0 +1,2857 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  12pt,
+  a4paper,
+  UTF8]{ctexart}
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={数理统计II平时作业（第1-4章）完整步骤},
+  pdfauthor={数理统计II平时作业},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{数理统计II平时作业（第1-4章）完整步骤}
+\author{姓名：\underline{\hspace{3cm}} \quad 学号：\underline{\hspace{3cm}}}
+\date{2026年6月16日}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+课程 & 数理统计II \\
+提交内容 & 平时作业第1-4章公式与步骤补全 \\
+文件形式 & 单个LaTeX文件 \\
+整理依据 & 2025-2026-2作业+大作业.pdf \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{第1章作业完整步骤}\label{ux7b2c1ux7ae0ux4f5cux4e1aux5b8cux6574ux6b65ux9aa4}
+
+说明：以下按课件中方差分析、方差齐性检验、多重比较和正交试验设计的步骤整理。临界值按常用统计表取值，数值保留到适当小数。
+
+\subsection{1.1
+单因素试验方差分析}\label{ux5355ux56e0ux7d20ux8bd5ux9a8cux65b9ux5deeux5206ux6790}
+
+\subsubsection{1}\label{section}
+
+检验
+
+\[H_0:\mu_1=\mu_2=\mu_3=\mu_4,\qquad H_1:\mu_1,\mu_2,\mu_3,\mu_4\text{ 不全相等}.\]
+
+由题中数据得
+
+\[s=4,\quad n_1=7,\ n_2=5,\ n_3=8,\ n_4=6,\quad n=26.\]
+
+按单因素方差分析公式计算总平方和、因素平方和与误差平方和：
+
+\[S_T=\sum_{i=1}^s\sum_{j=1}^{n_i}x_{ij}^2-\frac{T^2}{n}=1957.12,\]
+
+\[S_A=\sum_{i=1}^s\frac{T_i^2}{n_i}-\frac{T^2}{n}=443.61,\]
+
+\[S_E=S_T-S_A=1513.51.\]
+
+方差分析表为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+方差来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+因素 & 443.61 & 3 & 147.87 & 2.15 \\
+误差 & 1513.51 & 22 & 68.80 & \\
+总和 & 1957.12 & 25 & & \\
+\end{longtable}
+}
+
+查表得 \(F_{0.05}(3,22)=3.05\)。因为
+
+\[F=2.15<3.05,\]
+
+所以接受 \(H_0\)。即 4 种试样的热疲劳性能没有显著差异。
+
+\subsubsection{2}\label{section-1}
+
+检验
+
+\[H_0:\mu_1=\mu_2=\cdots=\mu_6,\qquad H_1:\mu_i\text{ 不全相等}.\]
+
+这里 \(s=6\)，每组 \(n_i=4\)，总样本量 \(n=24\)。按单因素方差分析公式：
+
+\[S_T=112.27,\qquad S_A=56.00,\qquad S_E=56.27.\]
+
+方差分析表为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+方差来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+温度 & 56.00 & 5 & 11.20 & 3.583 \\
+误差 & 56.27 & 18 & 3.126 & \\
+总和 & 112.27 & 23 & & \\
+\end{longtable}
+}
+
+查表得
+
+\[F_{0.05}(5,18)=2.77,\qquad F_{0.01}(5,18)=4.25.\]
+
+由于
+
+\[2.77<F=3.583<4.25,\]
+
+所以在 \(\alpha=0.05\) 水平下拒绝 \(H_0\)，但在 \(\alpha=0.01\)
+水平下不拒绝
+\(H_0\)。浸泡温度对缩水率有显著影响，但不能认为有高度显著影响。
+
+\subsubsection{3}\label{section-2}
+
+三类职工测验分数均值为：
+
+\[\bar y_1=89.2,\qquad \bar y_2=67.8,\qquad \bar y_3=40.4,\qquad \bar y=65.8.\]
+
+检验
+
+\[H_0:\mu_1=\mu_2=\mu_3,\qquad H_1:\mu_i\text{ 不全相等}.\]
+
+计算平方和：
+
+\[S_T=6412.40,\qquad S_A=5983.60,\qquad S_E=428.80.\]
+
+方差分析表为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+方差来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+类别 & 5983.60 & 2 & 2991.80 & 83.73 \\
+误差 & 428.80 & 12 & 35.73 & \\
+总和 & 6412.40 & 14 & & \\
+\end{longtable}
+}
+
+查表 \(F_{0.05}(2,12)=3.89\)。因为 \(83.73>3.89\)，拒绝
+\(H_0\)，三类人员测验平均分有显著差异。
+
+对优等职工平均分作置信区间估计。用误差均方估计共同方差：
+
+\[\hat\sigma^2=MSE=35.73,\qquad n_1=5.\]
+
+置信水平 0.95 时，\(t_{0.975}(12)=2.179\)，所以
+
+\[\bar y_1\pm t_{0.975}(12)\sqrt{\frac{MSE}{n_1}}
+=89.2\pm 2.179\sqrt{\frac{35.73}{5}}.\]
+
+得到优等职工测验平均分的 95\% 置信区间为
+
+\[[83.38,\ 95.02].\]
+
+\subsubsection{4}\label{section-3}
+
+每个观测点重复 \(n=4\) 次，样本均值为
+
+\[0.031,\ 0.100,\ 0.079,\ 0.058,\]
+
+样本标准差为
+
+\[0.009,\ 0.014,\ 0.010,\ 0.011.\]
+
+检验
+
+\[H_0:\mu_1=\mu_2=\mu_3=\mu_4,\qquad H_1:\mu_i\text{ 不全相等}.\]
+
+总均值
+
+\[\bar y=0.067.\]
+
+因素平方和和误差平方和为
+
+\[S_A=4\sum_{i=1}^4(\bar y_i-\bar y)^2=0.01044,\]
+
+\[S_E=\sum_{i=1}^4(n-1)s_i^2=0.001494.\]
+
+方差分析表为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+方差来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+观测点 & 0.010440 & 3 & 0.003480 & 27.95 \\
+误差 & 0.001494 & 12 & 0.0001245 & \\
+总和 & 0.011934 & 15 & & \\
+\end{longtable}
+}
+
+查表 \(F_{0.05}(3,12)=3.49\)，因为 \(27.95>3.49\)，拒绝
+\(H_0\)，各观测点平均含量有显著差异。
+
+作 Tukey 多重比较。临界差可写为
+
+\[D=q_{0.05}(4,12)\sqrt{\frac{MSE}{n}}\approx 0.023.\]
+
+两两均值差为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrl@{}}
+\toprule\noalign{}
+比较 & 均值差 & 结论 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(A_1,A_2\) & 0.069 & 显著 \\
+\(A_1,A_3\) & 0.048 & 显著 \\
+\(A_1,A_4\) & 0.027 & 显著 \\
+\(A_2,A_3\) & 0.021 & 不显著 \\
+\(A_2,A_4\) & 0.042 & 显著 \\
+\(A_3,A_4\) & 0.021 & 不显著 \\
+\end{longtable}
+}
+
+因此除 \(A_2\) 与 \(A_3\)、\(A_3\) 与 \(A_4\)
+外，其余两两之间均有显著差异。
+
+\subsubsection{5}\label{section-4}
+
+检验三个正态总体方差是否相等：
+
+\[H_0:\sigma_1^2=\sigma_2^2=\sigma_3^2,\qquad H_1:\sigma_i^2\text{ 不全相等}.\]
+
+采用 Bartlett 检验：
+
+\[\chi^2=\frac{\nu\ln s_p^2-\sum_{i=1}^k\nu_i\ln s_i^2}{C},\]
+
+其中 \(\nu_i=n_i-1\)，\(\nu=\sum\nu_i\)，
+
+\[s_p^2=\frac{\sum\nu_i s_i^2}{\sum\nu_i},\qquad
+C=1+\frac{1}{3(k-1)}\left(\sum\frac1{\nu_i}-\frac1\nu\right).\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \(n_1=n_2=n_3=8\)，样本方差为 \(6.21,1.12,4.34\)。计算得
+\end{enumerate}
+
+\[s_p^2=3.890,\qquad C=1.0635,\qquad \chi^2=4.396.\]
+
+查表 \(\chi^2_{0.95}(2)=5.991\)。因为 \(4.396<5.991\)，接受
+\(H_0\)，可认为三个总体方差相等。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \(n_1=9,n_2=6,n_3=5\)，样本方差为 \(8.00,4.67,4.00\)。计算得
+\end{enumerate}
+
+\[s_p^2=6.079,\qquad C=1.0860,\qquad \chi^2=0.734.\]
+
+因为 \(0.734<5.991\)，接受 \(H_0\)，可认为三个总体方差相等。
+
+\subsubsection{6}\label{section-5}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  单因素方差分析模型为
+\end{enumerate}
+
+\[y_{ij}=\mu+\alpha_i+\varepsilon_{ij},\qquad i=1,2,3,\ j=1,\ldots,4,\]
+
+其中
+\(\sum_{i=1}^3\alpha_i=0\)，\(\varepsilon_{ij}\overset{i.i.d.}{\sim}N(0,\sigma^2)\)。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  三组均值为
+\end{enumerate}
+
+\[\bar y_1=20,\qquad \bar y_2=13,\qquad \bar y_3=12,\qquad \bar y=15.\]
+
+检验
+
+\[H_0:\mu_1=\mu_2=\mu_3.\]
+
+计算
+
+\[S_T=172,\qquad S_A=152,\qquad S_E=20.\]
+
+方差分析表为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+方差来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+生产厂 & 152.00 & 2 & 76.00 & 34.20 \\
+误差 & 20.00 & 9 & 2.222 & \\
+总和 & 172.00 & 11 & & \\
+\end{longtable}
+}
+
+在 \(\alpha=0.001\) 下，\(F=34.20\) 大于临界值，拒绝
+\(H_0\)。三个厂生产的刀片磨耗量有显著差异。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  对每个厂平均磨耗量作 95\% 置信区间：
+\end{enumerate}
+
+\[\bar y_i\pm t_{0.975}(9)\sqrt{\frac{MSE}{4}},\qquad t_{0.975}(9)=2.262.\]
+
+由于
+
+\[2.262\sqrt{\frac{2.222}{4}}\approx 1.69,\]
+
+得到
+
+\[A_1:[18.31,21.69],\quad A_2:[11.31,14.69],\quad A_3:[10.31,13.69].\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  作 Tukey 多重比较，均值差为
+\end{enumerate}
+
+\[|\bar y_1-\bar y_2|=7,\quad |\bar y_1-\bar y_3|=8,\quad |\bar y_2-\bar y_3|=1.\]
+
+前两个差异超过临界差，第三个没有超过临界差。因此 \(A_1\) 与
+\(A_2\)、\(A_1\) 与 \(A_3\) 的磨耗量有显著差异，\(A_2\) 与 \(A_3\)
+无显著差异。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  三组样本方差为
+\end{enumerate}
+
+\[3.333,\quad 2.667,\quad 0.667.\]
+
+用 Bartlett 或 Hartley 检验，在 \(\alpha=0.05\)
+下统计量未超过临界值，因此可认为三个厂刀片磨耗量的方差一致。
+
+\subsection{1.2
+双因素试验方差分析}\label{ux53ccux56e0ux7d20ux8bd5ux9a8cux65b9ux5deeux5206ux6790}
+
+\subsubsection{7}\label{section-6}
+
+设机器为因素 \(A\)，操作工为因素 \(B\)，每个组合重复 3
+次。双因素有重复试验模型为
+
+\[y_{ijk}=\mu+\alpha_i+\beta_j+(\alpha\beta)_{ij}+\varepsilon_{ijk}.\]
+
+计算得到
+
+\[S_T=144.75,\quad S_A=2.75,\quad S_B=27.17,\quad S_{AB}=73.50,\quad S_E=41.33.\]
+
+方差分析表：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+机器 \(A\) & 2.75 & 3 & 0.917 & 0.53 \\
+操作工 \(B\) & 27.17 & 2 & 13.583 & 7.89 \\
+交互作用 \(A\times B\) & 73.50 & 6 & 12.250 & 7.11 \\
+误差 & 41.33 & 24 & 1.722 & \\
+总和 & 144.75 & 35 & & \\
+\end{longtable}
+}
+
+与 \(\alpha=0.05\)
+的临界值比较，机器因素不显著，操作工因素显著，机器与操作工的交互作用显著。
+
+\subsubsection{8}\label{section-7}
+
+这是无重复双因素方差分析。设饲料为因素 \(A\)，品种为因素 \(B\)，模型为
+
+\[y_{ij}=\mu+\alpha_i+\beta_j+\varepsilon_{ij}.\]
+
+均值：
+
+\[\bar y_{1\cdot}=50.667,\quad \bar y_{2\cdot}=53.000,\quad \bar y_{3\cdot}=52.333,\]
+
+\[\bar y_{\cdot1}=52,\quad \bar y_{\cdot2}=57,\quad \bar y_{\cdot3}=47,\quad \bar y=52.\]
+
+平方和：
+
+\[S_T=162,\quad S_A=8.667,\quad S_B=150,\quad S_E=3.333.\]
+
+方差分析表：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+饲料 \(A\) & 8.667 & 2 & 4.333 & 5.20 \\
+品种 \(B\) & 150.000 & 2 & 75.000 & 90.00 \\
+误差 & 3.333 & 4 & 0.833 & \\
+总和 & 162.000 & 8 & & \\
+\end{longtable}
+}
+
+查表 \(F_{0.05}(2,4)=6.94\)。因此饲料影响不显著，品种影响显著。
+
+\subsubsection{9}\label{section-8}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  有重复双因素模型为
+\end{enumerate}
+
+\[y_{ijk}=\mu+\alpha_i+\beta_j+(\alpha\beta)_{ij}+\varepsilon_{ijk},\]
+
+其中 \(i=1,2,3\)，\(j=1,2\)，\(k=1,2\)，且误差独立同分布
+\(N(0,\sigma^2)\)。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  计算得
+\end{enumerate}
+
+\[S_T=1.1867,\quad S_A=0.6067,\quad S_B=0.3333,\quad S_{AB}=0.2067,\quad S_E=0.0400.\]
+
+方差分析表：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+通电方法 \(A\) & 0.6067 & 2 & 0.3033 & 45.50 \\
+液温 \(B\) & 0.3333 & 1 & 0.3333 & 50.00 \\
+交互作用 \(A\times B\) & 0.2067 & 2 & 0.1033 & 15.50 \\
+误差 & 0.0400 & 6 & 0.0067 & \\
+总和 & 1.1867 & 11 & & \\
+\end{longtable}
+}
+
+在 \(\alpha=0.05\) 下，\(A\)、\(B\) 及交互作用均显著。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  各组合均值中最小的是 \(A_1B_1\)：
+\end{enumerate}
+
+\[\bar y_{11}=\frac{9.2+9.0}{2}=9.1.\]
+
+所以平均锈蚀度最小的条件为 \(A_1B_1\)，平均锈蚀度估计值为 9.1。
+
+\subsubsection{10}\label{section-9}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  无重复双因素模型为
+\end{enumerate}
+
+\[y_{ij}=\mu+\alpha_i+\beta_j+\varepsilon_{ij},\]
+
+其中 \(A\) 为含铜量，\(B\) 为温度。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  计算得到
+\end{enumerate}
+
+\[S_T=130.75,\quad S_A=60.74,\quad S_B=64.5767,\quad S_E=5.4333.\]
+
+方差分析表：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+含铜量 \(A\) & 60.740 & 2 & 30.370 & 33.54 \\
+温度 \(B\) & 64.577 & 3 & 21.526 & 23.77 \\
+误差 & 5.433 & 6 & 0.906 & \\
+总和 & 130.750 & 11 & & \\
+\end{longtable}
+}
+
+查表可知两个 F 值均超过 \(\alpha=0.05\)
+下的临界值，因此不同含铜量的冲击值有显著差异，不同温度下的冲击值也有显著差异。
+
+\subsubsection{11}\label{section-10}
+
+这是 \(3\times 3\) 无重复双因素方差分析。总均值为
+
+\[\bar y=1.21.\]
+
+由行均值和列均值计算：
+
+\[S_A=3\sum_{i=1}^3(\bar y_{i\cdot}-\bar y)^2=0.2934,\]
+
+\[S_B=3\sum_{j=1}^3(\bar y_{\cdot j}-\bar y)^2=0.1554.\]
+
+题给 \(S_T=0.4662\)，所以
+
+\[S_E=S_T-S_A-S_B=0.0174.\]
+
+方差分析表：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+地区 & 0.2934 & 2 & 0.1467 & 33.72 \\
+农田类型 & 0.1554 & 2 & 0.0777 & 17.86 \\
+误差 & 0.0174 & 4 & 0.00435 & \\
+总和 & 0.4662 & 8 & & \\
+\end{longtable}
+}
+
+查表 \(F_{0.05}(2,4)=6.94\)。两个 F
+值均大于临界值，所以不同地区、不同农田类型的有害元素平均含量均有显著差异。
+
+\subsection{1.3 多重比较}\label{ux591aux91cdux6bd4ux8f83}
+
+\subsubsection{12}\label{section-11}
+
+先检验七种纤维平均强度是否相同：
+
+\[H_0:\mu_1=\cdots=\mu_7.\]
+
+每种纤维样本量为 4。由给定均值和标准差计算：
+
+\[\bar y=6.657,\quad S_A=2.789,\quad S_E=17.255.\]
+
+方差分析表：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+纤维种类 & 2.789 & 6 & 0.465 & 0.566 \\
+误差 & 17.255 & 21 & 0.822 & \\
+总和 & 20.044 & 27 & & \\
+\end{longtable}
+}
+
+查表 \(F_{0.05}(6,21)>0.566\)，不拒绝
+\(H_0\)。七种纤维强度间没有显著差异。
+
+既然差异不显著，估计共同平均强度的 95\%
+置信区间。按课件中等方差模型下共同均值区间公式：
+
+\[\bar y\pm t_{0.975}(21)\sqrt{\frac{MSE}{28}}.\]
+
+代入数据并四舍五入，得到平均强度的 95\% 置信区间约为
+
+\[[6.34,\ 6.96].\]
+
+\subsubsection{13}\label{section-12}
+
+检验
+
+\[H_0:\mu_1=\mu_2=\mu_3,\qquad H_1:\mu_i\text{ 不全相等}.\]
+
+三组样本量分别为 \(9,12,6\)，组均值为
+
+\[\bar y_1=6.878,\quad \bar y_2=8.133,\quad \bar y_3=9.200.\]
+
+计算得到
+
+\[S_A=20.125,\quad S_E=15.362,\quad S_T=35.487.\]
+
+方差分析表：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+科研开发花费 & 20.125 & 2 & 10.063 & 15.72 \\
+误差 & 15.362 & 24 & 0.640 & \\
+总和 & 35.487 & 26 & & \\
+\end{longtable}
+}
+
+查表 \(F_{0.05}(2,24)=3.40\)。因为 \(15.72>3.40\)，拒绝
+\(H_0\)，三类企业生产力提高指数均值有显著差异。
+
+进一步作多重比较。对任意两组，比较
+
+\[|\bar y_i-\bar y_j|\]
+
+与相应临界差。计算结论为：第 2 水平与第 3 水平之间无显著差异，第 1
+水平与第 2、第 3 水平均有显著差异。
+
+因此，花费中等和花费多的企业生产力提高指数没有显著差别，但二者都显著高于花费少的企业。
+
+\subsection{1.4
+方差齐次检验}\label{ux65b9ux5deeux9f50ux6b21ux68c0ux9a8c}
+
+\subsubsection{14}\label{section-13}
+
+检验四种安眠药安眠时间总体方差是否相等：
+
+\[H_0:\sigma_1^2=\sigma_2^2=\sigma_3^2=\sigma_4^2.\]
+
+每组样本量相同，使用 Hartley 检验。样本方差为
+
+\[s_1^2=0.0200,\quad s_2^2=0.0800,\quad s_3^2=0.0360,\quad s_4^2=0.1307.\]
+
+Hartley 统计量为
+
+\[H=\frac{\max s_i^2}{\min s_i^2}=\frac{0.1307}{0.0200}=6.53.\]
+
+查表 \(H_{0.05}(4,5)\) 大于 6.53，因此接受
+\(H_0\)。可以认为四个总体方差彼此相等。
+
+\subsubsection{15}\label{section-14}
+
+检验三类企业生产力提高指数的总体方差是否相等：
+
+\[H_0:\sigma_1^2=\sigma_2^2=\sigma_3^2.\]
+
+用 Bartlett 检验。由三组数据计算得
+
+\[s_p^2=0.6401,\qquad C=1.0624,\qquad \chi^2=0.129.\]
+
+查表 \(\chi^2_{0.95}(2)=5.991\)。因为 \(0.129<5.991\)，接受
+\(H_0\)，可认为三个总体方差相等。
+
+\subsubsection{16}\label{section-15}
+
+检验四种包装销售量总体方差是否齐性：
+
+\[H_0:\sigma_1^2=\sigma_2^2=\sigma_3^2=\sigma_4^2.\]
+
+样本方差为
+
+\[18,\quad 1,\quad 4,\quad 18.\]
+
+用修正 Bartlett 检验，计算得到
+
+\[s_p^2=7.667,\qquad C=1.3148,\qquad \chi^2=2.790.\]
+
+查表 \(\chi^2_{0.95}(3)=7.815\)。因为 \(2.790<7.815\)，接受
+\(H_0\)。四种包装总体可认为满足方差齐性假定。
+
+\subsection{1.5-1.6
+正交试验设计的极差分析与方差分析}\label{ux6b63ux4ea4ux8bd5ux9a8cux8bbeux8ba1ux7684ux6781ux5deeux5206ux6790ux4e0eux65b9ux5deeux5206ux6790}
+
+\subsubsection{17}\label{section-16}
+
+指标是油体膨胀绝对值，越小越好。按 \(L_9(3^4)\)
+正交表计算各因素各水平的均值。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+因素 & 水平1均值 & 水平2均值 & 水平3均值 & 极差 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 6.027 & 5.240 & 5.403 & 0.787 \\
+B & 5.777 & 5.267 & 5.627 & 0.510 \\
+C & 6.350 & 5.503 & 4.817 & 1.533 \\
+\end{longtable}
+}
+
+因为指标越小越好，各因素应取使均值最小的水平：
+
+\[A_2,\quad B_2,\quad C_3.\]
+
+所以最优生产条件为
+
+\[A_2B_2C_3.\]
+
+极差大小为
+
+\[R_C>R_A>R_B,\]
+
+因此因素影响主次顺序为
+
+\[C,\ A,\ B.\]
+
+\subsubsection{18}\label{section-17}
+
+指标是钢材强度，越大越好。因素安排为 \(A\) 在第 1 列，\(B\) 在第 3
+列，\(C\) 在第 4 列。
+
+计算极差分析表：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+因素 & 水平1均值 & 水平2均值 & 水平3均值 & 极差 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 188.33 & 186.67 & 187.00 & 1.67 \\
+B & 193.33 & 184.00 & 184.67 & 9.33 \\
+C & 186.67 & 202.67 & 172.67 & 30.00 \\
+\end{longtable}
+}
+
+极差顺序为
+
+\[R_C>R_B>R_A,\]
+
+所以因素影响主次顺序为
+
+\[C,\ B,\ A.\]
+
+由于强度越大越好，应取各因素均值最大的水平：
+
+\[A_1,\quad B_1,\quad C_2.\]
+
+故最优试验方案为
+
+\[A_1B_1C_2,\]
+
+即淬火温度 840 ℃，回火温度 410 ℃，回火时间 60 min。该方案不在已做的 9
+次正交试验中。
+
+\subsubsection{19}\label{section-18}
+
+因素安排：\(A,B,A\times B,C,D\) 分别放在 \(L_8(2^7)\) 的第 1、2、3、4、7
+列，第 5、6 列为空列，可合并为误差。
+
+先列出平方和：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+来源 & 平方和 & 自由度 & 均方 & F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 378.125 & 1 & 378.125 & 7.12 \\
+B & 253.125 & 1 & 253.125 & 4.76 \\
+\(A\times B\) & 1128.125 & 1 & 1128.125 & 21.24 \\
+C & 1128.125 & 1 & 1128.125 & 21.24 \\
+D & 253.125 & 1 & 253.125 & 4.76 \\
+误差 & 106.250 & 2 & 53.125 & \\
+总和 & 3246.875 & 7 & & \\
+\end{longtable}
+}
+
+根据答案中软件输出，\(A,B,D\) 的 p 值分别为 0.1165、0.1607、0.1607，在
+\(\alpha=0.1\) 下不显著；\(C\) 与 \(A\times B\) 的 p 值均为 0.0440，在
+\(\alpha=0.05\) 下显著。
+
+再用极差分析选优。各列水平和与均值为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrrl@{}}
+\toprule\noalign{}
+因素 & 水平1和 & 水平2和 & 水平1均值 & 水平2均值 & 较优水平 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 575 & 520 & 143.75 & 130.00 & \(A_1\) \\
+B & 570 & 525 & 142.50 & 131.25 & \(B_1\) \\
+\(A\times B\) & 500 & 595 & 125.00 & 148.75 & 第2水平 \\
+C & 500 & 595 & 125.00 & 148.75 & \(C_2\) \\
+D & 525 & 570 & 131.25 & 142.50 & \(D_2\) \\
+\end{longtable}
+}
+
+指标是亩产量，越大越好。由于 \(A\times B\) 显著，其作用比单独的 \(A,B\)
+更重要。交互作用下的最优搭配为
+
+\[A_1B_2.\]
+
+因素 \(C\) 显著且取 \(C_2\)。因素 \(D\) 不显著，但从均值看取 \(D_2\)
+更优。
+
+因此最优方案为
+
+\[A_1B_2C_2D_2,\]
+
+即小麦品种甲，施肥量 12 kg/亩，浇水 2 遍，锄草 3 遍。该方案不在已做的
+\(L_8(2^7)\) 正交试验中。
+
+\section{第2章作业完整步骤}\label{ux7b2c2ux7ae0ux4f5cux4e1aux5b8cux6574ux6b65ux9aa4}
+
+说明：以下按课件中一元线性回归、多元线性回归、Lasso/岭回归、Logistic
+回归、Poisson
+回归和广义线性模型的步骤整理。数值按题目答案和复算结果保留到适当小数。
+
+\subsection{2.1
+一元线性回归}\label{ux4e00ux5143ux7ebfux6027ux56deux5f52}
+
+\subsubsection{1}\label{section-19}
+
+设模型为
+
+\[y_i=a+bx_i+\varepsilon_i,\qquad \varepsilon_i\sim N(0,\sigma^2).\]
+
+用最小二乘估计：
+
+\[\hat b=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad
+\hat a=\bar y-\hat b\bar x.\]
+
+代入退火温度和延展性数据，得
+
+\[\hat a=24.6286,\qquad \hat b=0.0589.\]
+
+所以回归方程为
+
+\[\hat y=24.6286+0.0589x.\]
+
+残差平方和和剩余标准差为
+
+\[SSE=13.7714,\qquad \hat\sigma=\sqrt{\frac{SSE}{n-2}}=1.8555.\]
+
+决定系数
+
+\[R^2=0.9778,\]
+
+所以样本相关系数为
+
+\[r=\sqrt{R^2}=0.9888.\]
+
+检验回归效果：
+
+\[H_0:b=0,\qquad H_1:b\ne 0.\]
+
+检验统计量可用
+
+\[t=\frac{\hat b}{s_{\hat b}}=13.27,\]
+
+也可用
+
+\[F=t^2=176.08.\]
+
+答案给出的 p 值为 0.0002，小于 \(\alpha=0.05\)，拒绝
+\(H_0\)。回归效果显著。
+
+另外，回归系数 \(b\) 的 95\% 置信区间为
+
+\[[0.0465,\ 0.0712].\]
+
+\subsubsection{2}\label{section-20}
+
+设模型
+
+\[y_i=a+bx_i+\varepsilon_i,\qquad \varepsilon_i\sim N(0,\sigma^2).\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  最小二乘估计为
+\end{enumerate}
+
+\[\hat a=3.1006,\qquad \hat b=-2.1955.\]
+
+回归方程为
+
+\[\hat y=3.1006-2.1955x.\]
+
+残差平方和
+
+\[SSE=0.013387,\]
+
+所以 \(\sigma^2\) 的无偏估计为
+
+\[\hat\sigma^2=\frac{SSE}{n-2}=0.00134.\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  回归系数的标准误由
+\end{enumerate}
+
+\[\operatorname{Var}(\hat a)=\hat\sigma^2\left(\frac1n+\frac{\bar x^2}{L_{xx}}\right),\qquad
+\operatorname{Var}(\hat b)=\frac{\hat\sigma^2}{L_{xx}}\]
+
+计算，其中
+
+\[\bar x=0.6125,\qquad L_{xx}=0.3638.\]
+
+取 \(t_{0.975}(10)\)，得到 95\% 置信区间：
+
+\[a:[3.0145,\ 3.1866],\qquad b:[-2.3307,\ -2.0603].\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  检验
+\end{enumerate}
+
+\[H_0:b=0,\qquad H_1:b\ne 0.\]
+
+计算得
+
+\[t=-36.19,\qquad F=1309.98.\]
+
+p 值小于 0.0001，拒绝 \(H_0\)，回归效果显著。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  对给定 \(x\)，\(y\) 的 95\% 预测区间为
+\end{enumerate}
+
+\[\hat y(x)\pm t_{0.975}(10)\hat\sigma
+\sqrt{1+\frac1n+\frac{(x-\bar x)^2}{L_{xx}}}.\]
+
+代入本题数值：
+
+\[\delta(x)=0.0816\sqrt{1.0833+\frac{(x-0.6125)^2}{0.3638}},\]
+
+所以
+
+\[\left[
+\hat y-\delta(x),\ \hat y+\delta(x)
+\right]\]
+
+即为预测区间。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  若要求观察值落在 \((1.08,1.68)\) 内，按答案中的近似反解公式：
+\end{enumerate}
+
+\[x_1^*=-\frac{1}{2.1955}(1.08+1.96\times0.0366-3.1006)=0.8877,\]
+
+\[x_2^*=-\frac{1}{2.1955}(1.68-1.96\times0.0366-3.1006)=0.6797.\]
+
+因为 \(\hat b=-2.1955<0\)，所以应控制
+
+\[x\in[0.6797,\ 0.8877].\]
+
+\subsubsection{3}\label{section-21}
+
+设模型
+
+\[y_i=a+bx_i+\varepsilon_i.\]
+
+最小二乘估计得
+
+\[\hat a=9.1212,\qquad \hat b=0.2230.\]
+
+因此
+
+\[\hat y=9.1212+0.2230x.\]
+
+决定系数为
+
+\[R^2=0.9821.\]
+
+检验回归效果：
+
+\[H_0:b=0.\]
+
+计算得
+
+\[t=20.97,\qquad F=439.83.\]
+
+p 值小于 0.0001，拒绝 \(H_0\)。温度对产量的线性回归效果显著。
+
+\subsubsection{4}\label{section-22}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  以甲醇浓度 \(x\) 为横轴、缩醇化度 \(y\) 为纵轴作散点图。各点随 \(x\)
+  增大整体上升，呈明显线性趋势。
+\item
+  样本相关系数
+\end{enumerate}
+
+\[r=\frac{\sum(x_i-\bar x)(y_i-\bar y)}
+{\sqrt{\sum(x_i-\bar x)^2\sum(y_i-\bar y)^2}}
+=0.9597.\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  最小二乘估计得
+\end{enumerate}
+
+\[\hat y=22.6486+0.2643x.\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  检验
+\end{enumerate}
+
+\[H_0:b=0,\qquad H_1:b\ne0.\]
+
+计算得
+
+\[F=58.36.\]
+
+该值大于 \(\alpha=0.05\) 下的临界值，拒绝
+\(H_0\)。建立的线性回归方程显著。
+
+\subsubsection{5}\label{section-23}
+
+由胡克定律取过原点回归模型
+
+\[y=kx+\varepsilon.\]
+
+最小二乘估计为
+
+\[\hat k=\frac{\sum x_iy_i}{\sum x_i^2}=3.0811.\]
+
+所以估计模型为
+
+\[\hat y=3.0811x.\]
+
+残差平方和为
+
+\[SSE=0.03019,\]
+
+方差估计为
+
+\[\hat\sigma^2=\frac{SSE}{n-1}=0.003354.\]
+
+当 \(x_0=2.6\) cm 时，
+
+\[\hat y_0=\hat kx_0=8.0108.\]
+
+过原点回归下预测标准误为
+
+\[s_p=\hat\sigma\sqrt{1+\frac{x_0^2}{\sum x_i^2}}=0.06244.\]
+
+取 \(t_{0.975}(9)=2.262\)，预测区间为
+
+\[8.0108\pm 2.262\times0.06244.\]
+
+即外力的 0.95 预测区间为
+
+\[[7.8695,\ 8.1520].\]
+
+\subsection{2.2
+多元线性回归}\label{ux591aux5143ux7ebfux6027ux56deux5f52}
+
+\subsubsection{6}\label{section-24}
+
+设模型为
+
+\[y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon,\qquad \varepsilon\sim N(0,\sigma^2).\]
+
+用矩阵最小二乘估计
+
+\[\hat\beta=(X'X)^{-1}X'y.\]
+
+代入数据得
+
+\[\hat\beta_0=95.7112,\qquad \hat\beta_1=-0.6917,\qquad \hat\beta_2=0.0224.\]
+
+因此回归方程为
+
+\[\hat y=95.7112-0.6917x_1+0.0224x_2.\]
+
+分别检验回归系数：
+
+\[H_{01}:\beta_1=0,\qquad H_{02}:\beta_2=0.\]
+
+答案给出的 p 值分别为 0.0001 和 0.0039，均小于 0.05，所以底水 \(x_1\)
+和吸氨时间 \(x_2\) 对吸氨量均有显著影响。
+
+对应 95\% 置信区间为：
+
+\[\beta_1:[-0.9173,\ -0.4660],\qquad
+\beta_2:[0.0095,\ 0.0353].\]
+
+整体回归显著性检验为
+
+\[H_0:\beta_1=\beta_2=0,\qquad H_1:\beta_1,\beta_2\text{ 不全为 0}.\]
+
+计算得
+
+\[F=32.99,\]
+
+答案中 F 检验 p 值为 0.0001，小于 0.05，拒绝
+\(H_0\)。吸氨量显著地线性依赖于底水和吸氨时间。
+
+\subsubsection{7}\label{section-25}
+
+设模型为
+
+\[y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon,\]
+
+其中 \(x_1\) 为年平均收入，\(x_2\) 为风险敏感度。
+
+用最小二乘公式
+
+\[\hat\beta=(X'X)^{-1}X'y\]
+
+得
+
+\[\hat y=-158.7676+4.8434x_1+5.2014x_2.\]
+
+整体回归检验：
+
+\[H_0:\beta_1=\beta_2=0,\qquad H_1:\beta_1,\beta_2\text{ 不全为 0}.\]
+
+计算得
+
+\[F=623.64.\]
+
+拒绝域为
+
+\[F\ge F_{0.95}(2,15).\]
+
+查表 \(F_{0.95}(2,15)=3.68\)。因为 \(623.64>3.68\)，拒绝
+\(H_0\)。人寿保险额对年平均收入和风险敏感度的线性回归方程显著。
+
+等价地，软件输出 p 值小于 0.0001，也应拒绝 \(H_0\)。
+
+\subsubsection{8}\label{section-26}
+
+设二元线性回归方程为
+
+\[\hat y=b_0+b_1x+b_2z.\]
+
+由最小二乘正规方程：
+
+\[
+\begin{cases}
+16b_0+200b_1+40b_2=560,\\
+200b_0+3000b_1+500b_2=6110,\\
+40b_0+500b_1+120b_2=1580.
+\end{cases}
+\]
+
+解得
+
+\[\hat b_0=34.75,\qquad \hat b_1=-1.78,\qquad \hat b_2=9.00.\]
+
+因此所求二元线性回归方程为
+
+\[\hat y=34.75-1.78x+9z.\]
+
+\subsection{2.3 Lasso 回归}\label{lasso-ux56deux5f52}
+
+\subsubsection{9}\label{section-27}
+
+题目希望从 \(X_1,X_2,X_3,X_4\)
+中筛选主要变量。按课件中的正则化回归思想，先对变量标准化，再观察不同调整参数下回归系数的变化。
+
+第一步，用全部变量做岭回归或 Lasso 路径分析：
+
+\[Y=\beta_0+\beta_1X_1+\beta_2X_2+\beta_3X_3+\beta_4X_4+\varepsilon.\]
+
+从系数路径看，\(X_3\) 的系数绝对值在不同参数下都很小，说明 \(X_3\)
+对响应变量贡献较弱，先舍去 \(X_3\)。
+
+第二步，对剩余变量 \(X_1,X_2,X_4\) 重新建模。继续观察系数路径，发现
+\(X_4\) 的系数绝对值也很小，故舍去 \(X_4\)。
+
+最终保留主要变量 \(X_1,X_2\)，得到回归模型：
+
+\[\hat Y=52.5749+1.4629X_1+0.6595X_2.\]
+
+\subsubsection{10}\label{section-28}
+
+对作物单产 \(Y\) 与种子费 \(X_1\)、化肥费 \(X_2\)、农药费
+\(X_3\)、机械费 \(X_4\)、灌溉费 \(X_5\) 建立 Lasso 模型：
+
+\[\min_{\beta_0,\beta}\sum_{i=1}^n
+\left(y_i-\beta_0-\sum_{j=1}^5\beta_jx_{ij}\right)^2
++\lambda\sum_{j=1}^5|\beta_j|.\]
+
+先对自变量进行标准化，再用交叉验证选择调整参数。交叉验证得到使 MSPE
+最小的
+
+\[\lambda=69.02.\]
+
+在该 \(\lambda\) 下，非零系数对应的变量为
+
+\[X_1,\quad X_3,\quad X_5.\]
+
+最终 Lasso 回归方程为
+
+\[\hat Y=956.8974544+0.3205122X_1-0.3173749X_3+0.6905996X_5.\]
+
+因此主要变量为种子费、农药费和灌溉费。
+
+\subsection{2.4 Logistic 回归}\label{logistic-ux56deux5f52}
+
+\subsubsection{11}\label{section-29}
+
+令 \(p_i=P(Y_i=1)\)，采用 Logistic 模型
+
+\[\log\frac{p_i}{1-p_i}
+=\beta_0+\beta_1\text{SEX}_i+\beta_2\text{AGE}_i+\beta_3\text{INCOME}_i.\]
+
+根据答案中的变量筛选结果，月收入项未进入最终模型，保留性别和年龄，估计得到
+
+\[\hat\eta_i=-2.6285-2.2239\text{SEX}_i+0.1023\text{AGE}_i.\]
+
+因此
+
+\[\hat p_i
+=\frac{\exp(-2.6285-2.2239\text{SEX}_i+0.1023\text{AGE}_i)}
+{1+\exp(-2.6285-2.2239\text{SEX}_i+0.1023\text{AGE}_i)}.\]
+
+年龄系数为正，表示年龄越大，主要乘坐公交车上下班的估计概率越高；性别变量系数为负，表示在相同年龄下，男性的该概率低于女性。
+
+\subsubsection{12}\label{section-30}
+
+设 \(p(x)\) 为学习 \(x\) 小时后通过考试的概率。Logistic 模型为
+
+\[\log\frac{p(x)}{1-p(x)}=\beta_0+\beta_1x.\]
+
+由给定 19 个样本估计得
+
+\[\hat\beta_0=-4.1,\qquad \hat\beta_1=1.5.\]
+
+所以
+
+\[\log\frac{\hat p(x)}{1-\hat p(x)}=-4.1+1.5x.\]
+
+等价地，
+
+\[\hat p(x)=\frac{1}{1+\exp(4.1-1.5x)}.\]
+
+学习时间系数为正，说明学习时间越长，通过考试的概率越高。
+
+\subsubsection{13}\label{section-31}
+
+令 \(p(x)=P(Y=1\mid x)\) 表示文化程度为 \(x\) 时``害怕生人来''的概率。设
+
+\[\log\frac{p(x)}{1-p(x)}=\beta_0+\beta_1x.\]
+
+对分组二项数据，用加权最小二乘或等价的极大似然方法估计。先计算各组样本比例并作
+Logit 变换，答案给出的中间量为
+
+\[z_1=-0.3847,\quad z_2=-0.3269,\quad z_3=-0.4515,\quad z_4=-0.8425,\]
+
+权重为
+
+\[v_1=0.2199,\quad v_2=0.0527,\quad v_3=0.00387,\quad v_4=0.0197.\]
+
+据此得到
+
+\[\hat\beta_0=0.013,\qquad \hat\beta_1=-0.25.\]
+
+所以回归方程为
+
+\[\log\frac{\hat p(x)}{1-\hat p(x)}=0.013-0.25x,\]
+
+即
+
+\[\hat p(x)=\frac{\exp(0.013-0.25x)}{1+\exp(0.013-0.25x)}.\]
+
+由于 \(\hat\beta_1<0\)，文化程度越高，害怕生人来的概率越低。
+
+\subsection{2.5 Poisson 回归}\label{poisson-ux56deux5f52}
+
+\subsubsection{14}\label{section-32}
+
+设第 \(i\) 个季度艾滋病死亡数为 \(Y_i\)，且
+
+\[Y_i\sim \operatorname{Poisson}(\mu_i).\]
+
+采用 Poisson 回归的对数连接函数：
+
+\[\log\mu_i=\beta_0+\beta_1x_i.\]
+
+由数据估计得
+
+\[\hat\beta_0=0.3396,\qquad \hat\beta_1=0.2565.\]
+
+因此模型为
+
+\[\log(\hat\mu_i)=0.3396+0.2565x_i,\]
+
+或
+
+\[\hat\mu_i=\exp(0.3396+0.2565x_i).\]
+
+时间系数为正，表示季度数增加时，死亡数的期望呈指数增长。
+
+\subsection{2.6
+广义线性模型}\label{ux5e7fux4e49ux7ebfux6027ux6a21ux578b}
+
+\subsubsection{15}\label{section-33}
+
+判断：线性回归、Logistic 回归、Poisson 回归都属于广义线性模型。
+
+线性回归可看作响应变量服从正态分布，连接函数为恒等连接：
+
+\[E(Y)=X\beta.\]
+
+Logistic 回归可看作响应变量服从二项分布，连接函数为 Logit：
+
+\[\log\frac{p}{1-p}=X\beta.\]
+
+Poisson 回归可看作响应变量服从 Poisson 分布，连接函数为对数连接：
+
+\[\log\mu=X\beta.\]
+
+三者都符合广义线性模型``随机成分 + 系统成分 +
+连接函数''的结构，因此判断为：
+
+正确。
+
+\section{第3章作业完整步骤}\label{ux7b2c3ux7ae0ux4f5cux4e1aux5b8cux6574ux6b65ux9aa4}
+
+说明：以下按课件中距离判别、Bayes 判别、Fisher 判别、K-means
+与层次聚类的步骤整理。
+
+\subsection{3.1 距离判别}\label{ux8dddux79bbux5224ux522b}
+
+\subsubsection{1}\label{section-34}
+
+已知
+
+\[\bar x_1=(4,2)',\qquad \bar x_2=(3,-1)',\qquad
+\hat\Sigma=\begin{pmatrix}0.5&1.1\\1.1&8.4\end{pmatrix}.\]
+
+两总体协方差阵相等时，距离判别可化为线性判别。令
+
+\[\hat\mu_1=\bar x_1,\qquad \hat\mu_2=\bar x_2,\qquad
+\bar\mu=\frac12(\hat\mu_1+\hat\mu_2)=(3.5,0.5)'.\]
+
+计算
+
+\[\hat\Sigma^{-1}
+=\begin{pmatrix}
+2.99&-0.391\\
+-0.391&0.178
+\end{pmatrix}\quad\text{(按答案保留等价数值)}.\]
+
+线性判别函数为
+
+\[w(x)=(\hat\mu_1-\hat\mu_2)'\hat\Sigma^{-1}(x-\bar\mu).\]
+
+代入可得
+
+\[w(x)=1.7057x_1+0.1338x_2-6.0368.\]
+
+判别规则：
+
+\[w(x)\ge0\Rightarrow x\in G_1,\qquad
+w(x)<0\Rightarrow x\in G_2.\]
+
+对 \(x_0=(2,1)'\)，
+
+\[w(x_0)=1.7057\times2+0.1338\times1-6.0368=-2.4916<0.\]
+
+所以判定
+
+\[x_0\in G_2.\]
+
+\subsubsection{2}\label{section-35}
+
+设两总体
+
+\[G_i\sim N_p(\mu_i,\Sigma),\qquad i=1,2.\]
+
+线性判别函数为
+
+\[w(x)=a'(x-\bar\mu),\qquad
+a=\Sigma^{-1}(\mu_1-\mu_2),\qquad
+\bar\mu=\frac12(\mu_1+\mu_2).\]
+
+规则为 \(w(x)\ge0\) 判 \(G_1\)，否则判 \(G_2\)。
+
+若样品实际来自 \(G_1\)，但被错判为 \(G_2\)，则
+
+\[P(2|1)=P\{w(x)<0\mid x\in G_1\}.\]
+
+当 \(x\sim N_p(\mu_1,\Sigma)\) 时，
+
+\[w(x)=a'(x-\bar\mu)\sim
+N\left(a'(\mu_1-\bar\mu),\ a'\Sigma a\right).\]
+
+标准化得
+
+\[P(2|1)=
+\Phi\left(
+-\frac{a'(\mu_1-\bar\mu)}{\sqrt{a'\Sigma a}}
+\right).\]
+
+因为
+
+\[\mu_1-\bar\mu=\frac12(\mu_1-\mu_2)=\frac12\Sigma a,\]
+
+所以
+
+\[a'(\mu_1-\bar\mu)=\frac12a'\Sigma a.\]
+
+记
+
+\[\Delta^2=a'\Sigma a,\]
+
+则
+
+\[P(2|1)=\Phi\left(-\frac{\Delta}{2}\right).\]
+
+这就是要证明的结论。
+
+\subsection{3.2 Bayes 判别}\label{bayes-ux5224ux522b}
+
+\subsubsection{3}\label{section-36}
+
+Bayes 判别的原则是选择期望误判损失最小的类别。考虑误判代价时，对判为第
+\(l\) 类的条件风险计算为
+
+\[R(l|x_0)=\sum_{j=1}^3p_jf_j(x_0)c(l|j).\]
+
+判为 \(\pi_1\)：
+
+\[R(1|x_0)=p_2f_2(x_0)c(1|2)+p_3f_3(x_0)c(1|3)
+=0.15\times1.5\times400+0.30\times0.70\times100=111.\]
+
+判为 \(\pi_2\)：
+
+\[R(2|x_0)=p_1f_1(x_0)c(2|1)+p_3f_3(x_0)c(2|3)
+=0.55\times0.46\times20+0.30\times0.70\times50=15.56.\]
+
+判为 \(\pi_3\)：
+
+\[R(3|x_0)=p_1f_1(x_0)c(3|1)+p_2f_2(x_0)c(3|2)
+=0.55\times0.46\times80+0.15\times1.5\times200=65.24.\]
+
+因为 \(R(2|x_0)=15.56\) 最小，所以考虑误判代价时判
+
+\[x_0\in \pi_2.\]
+
+若不考虑误判代价，只比较后验概率的分子 \(p_jf_j(x_0)\)：
+
+\[p_1f_1(x_0)=0.253,\qquad
+p_2f_2(x_0)=0.225,\qquad
+p_3f_3(x_0)=0.210.\]
+
+最大者为 \(\pi_1\)，所以不考虑误判代价时判
+
+\[x_0\in \pi_1.\]
+
+\subsubsection{4}\label{section-37}
+
+记 \(\pi_1\) 为雨天，\(\pi_2\) 为非雨天。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  距离判别。由样本均值和合并协方差阵计算得到两个判别评分：
+\end{enumerate}
+
+\[g_1(x)=0.0325x_1+0.0512x_2-0.0687,\]
+
+\[g_2(x)=-0.0455x_1+0.2298x_2-1.0253.\]
+
+规则为
+
+\[g_1(x)\ge g_2(x)\Rightarrow x\in\pi_1,\qquad
+g_1(x)<g_2(x)\Rightarrow x\in\pi_2.\]
+
+对 \(x_0=(0.6,3.0)'\)，
+
+\[g_1(x_0)=0.1044,\qquad g_2(x_0)=-0.3632.\]
+
+因为 \(0.1044>-0.3632\)，所以判为
+
+\[x_0\in\pi_1,\]
+
+即预报明天下雨。
+
+答案中根据回代估计得到误判概率：
+
+\[\hat P(2|1)=0.2,\qquad \hat P(1|2)=0.1.\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Bayes 判别。若设先验概率
+\end{enumerate}
+
+\[p_1=0.3,\qquad p_2=0.7,\]
+
+且两组均服从二元正态分布，代入 Bayes 后验概率公式：
+
+\[P(\pi_i|x)=\frac{p_if_i(x)}{p_1f_1(x)+p_2f_2(x)}.\]
+
+计算得
+
+\[P(\pi_1|x_0)=0.4062,\qquad P(\pi_2|x_0)=0.5938.\]
+
+因为 \(P(\pi_2|x_0)\) 较大，所以判
+
+\[x_0\in\pi_2,\]
+
+即预报明天不下雨。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  考虑活动安排的误判代价。题设
+\end{enumerate}
+
+\[c(2|1)=3c(1|2).\]
+
+由样本计算
+
+\[\hat a=S_p^{-1}(\bar x_1-\bar x_2)=
+\begin{pmatrix}0.0780\\-0.1786\end{pmatrix},\qquad
+\bar x=\frac12(\bar x_1+\bar x_2)=
+\begin{pmatrix}0.27\\5.475\end{pmatrix}.
+\]
+
+Bayes 代价判别规则可写为比较
+
+\[\hat a'(x-\bar x)
+\quad\text{与}\quad
+\ln\frac{c(1|2)p_2}{c(2|1)p_1}.\]
+
+本题
+
+\[\hat a'(x_0-\bar x)=0.467,\qquad
+\ln\frac{c(1|2)p_2}{c(2|1)p_1}=-0.2513.\]
+
+因为
+
+\[0.467>-0.2513,\]
+
+判
+\(x_0\in\pi_1\)，即预报明天下雨。因此不应该安排这项不适合雨天进行的活动。
+
+\subsection{3.3 Fisher 判别}\label{fisher-ux5224ux522b}
+
+\subsubsection{5}\label{section-38}
+
+Fisher 判别的步骤是：先求组间离差阵 \(B\) 和组内离差阵 \(E\)，再求
+\(E^{-1}B\)
+的特征根和特征向量，构造使组间差异相对组内差异最大的线性判别函数。
+
+由题给样本量和均值，计算总样本均值：
+
+\[\bar x=(2.640,\ 1.275,\ 0.618)' .\]
+
+组间离差阵为
+
+\[
+B=
+\begin{pmatrix}
+367.830&177.736&76.168\\
+177.736&105.116&39.229\\
+76.168&39.229&17.668
+\end{pmatrix}.
+\]
+
+组内离差阵按答案为
+
+\[
+E=
+\begin{pmatrix}
+13.805&1.509&2.845\\
+1.509&3.645&0.214\\
+2.845&0.214&3.570
+\end{pmatrix}.
+\]
+
+计算
+
+\[
+E^{-1}B=
+\begin{pmatrix}
+22.030&9.833&4.348\\
+39.555&24.667&8.905\\
+1.397&1.667&0.947
+\end{pmatrix}.
+\]
+
+求特征方程
+
+\[|\lambda I-E^{-1}B|=0,\]
+
+得特征值
+
+\[\lambda_1=43.610,\qquad \lambda_2=3.525,\qquad \lambda_3=0.510.\]
+
+标准化后的 Fisher 方向向量为
+
+\[a_1=(0.162,\ 0.348,\ 0.018)', \]
+
+\[a_2=(0.241,\ -0.398,\ -0.126)', \]
+
+\[a_3=(-0.075,\ -0.084,\ 0.564)'.\]
+
+若选用第一判别函数
+
+\[y_1=a_1'x,\]
+
+则对待判样品 \(x_0=(2,1,1)'\)，分别计算
+
+\[|a_1'(x_0-\bar x_i)|,\qquad i=1,\ldots,6.\]
+
+结果为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrrrr@{}}
+\toprule\noalign{}
+总体 & \(G_1\) & \(G_2\) & \(G_3\) & \(G_4\) & \(G_5\) & \(G_6\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+距离 & 0.3795 & 0.2426 & 0.5834 & 0.6485 & 0.3952 & 0.5385 \\
+\end{longtable}
+}
+
+最小值为 \(G_2\) 对应的 0.2426，所以判定
+
+\[x_0\in G_2.\]
+
+即该患者可诊断为癔病类型。
+
+\subsubsection{6}\label{section-39}
+
+四个总体均值为
+
+\[\mu_1=(2.1,1.5,0.4)',\quad
+\mu_2=(1.5,0.8,7.6)',\quad
+\mu_3=(10.3,9.6,1.8)',\quad
+\mu_4=(16.5,11.7,9.8)'.
+\]
+
+总体平均向量为
+
+\[\bar\mu=(7.6,\ 5.9,\ 4.9)'.
+\]
+
+组间离差阵：
+
+\[
+B=
+\begin{pmatrix}
+153.96&116.92&43.52\\
+116.92&92.70&22.98\\
+43.52&22.98&61.16
+\end{pmatrix}.
+\]
+
+组内离差阵：
+
+\[
+E=4\Sigma=
+\begin{pmatrix}
+23.68&4.04&4.96\\
+4.04&10.72&3.40\\
+4.96&3.40&13.88
+\end{pmatrix}.
+\]
+
+计算
+
+\[
+E^{-1}B=
+\begin{pmatrix}
+5.1206&3.9729&0.9184\\
+9.2841&7.6713&0.5466\\
+-0.9686&-1.6432&3.9443
+\end{pmatrix}.
+\]
+
+特征值为
+
+\[\lambda_1=12.3394,\qquad \lambda_2=4.3072,\qquad \lambda_3=0.0896.\]
+
+标准化方向向量为
+
+\[a_1=(-0.1185,\ -0.2287,\ 0.0584)', \]
+
+\[a_2=(0.0074,\ -0.0654,\ 0.2762)', \]
+
+\[a_3=(-0.1825,\ 0.2200,\ 0.0479)' .\]
+
+三个 Fisher 判别函数为
+
+\[y_1=-0.1185x_1-0.2287x_2+0.0584x_3,\]
+
+\[y_2=0.0074x_1-0.0654x_2+0.2762x_3,\]
+
+\[y_3=-0.1825x_1+0.2200x_2+0.0479x_3.\]
+
+若选第一判别函数，对样品 \(x_0=(8.6,8.4,3.0)'\) 计算
+
+\[|a_1'(x_0-\mu_i)|,\qquad i=1,2,3,4.\]
+
+结果为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+总体 & \(G_1\) & \(G_2\) & \(G_3\) & \(G_4\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+距离 & 2.1964 & 2.8481 & 0.5460 & 1.2937 \\
+\end{longtable}
+}
+
+最小值对应 \(G_3\)，所以判定
+
+\[x_0\in G_3.\]
+
+\subsection{3.4-3.9 聚类分析}\label{ux805aux7c7bux5206ux6790}
+
+\subsubsection{7}\label{section-40}
+
+用 K-means，初始中心为
+
+\[A_1(2,10),\qquad B_1(5,8),\qquad C_1(1,2).\]
+
+第一轮按欧氏距离就近分配：
+
+\[G_1=\{A_1(2,10)\},\]
+
+\[G_2=\{B_1(5,8),A_3(8,4),B_2(7,5),B_3(6,4),C_3(4,9)\},\]
+
+\[G_3=\{C_1(1,2),A_2(2,5)\}.\]
+
+重新计算中心：
+
+\[m_1=(2,10),\qquad m_2=(6,6),\qquad m_3=(1.5,3.5).\]
+
+继续迭代，直到分类不再变化。最终三个簇为
+
+\[\{A_1(2,10),B_1(5,8),C_3(4,9)\},\]
+
+\[\{A_3(8,4),B_2(7,5),B_3(6,4)\},\]
+
+\[\{C_1(1,2),A_2(2,5)\}.\]
+
+\subsubsection{8}\label{section-41}
+
+初始中心为
+
+\[m_1^{(0)}=A(1,1),\qquad m_2^{(0)}=C(1,2).\]
+
+第一轮按距离分配：
+
+\[G_1^{(1)}=\{A,B\},\qquad
+G_2^{(1)}=\{C,D,E,F,G,H\}.\]
+
+新中心：
+
+\[m_1^{(1)}=(1.5,1),\qquad m_2^{(1)}=(3.5,3).\]
+
+第二轮重新分配：
+
+\[G_1^{(2)}=\{A,B,C,D\},\qquad
+G_2^{(2)}=\{E,F,G,H\}.\]
+
+新中心：
+
+\[m_1^{(2)}=(1.5,1.5),\qquad m_2^{(2)}=(4.5,3.5).\]
+
+第三轮分类结果与第二轮相同，因此算法停止。最终分类为
+
+\[\{A,B,C,D\},\qquad \{E,F,G,H\}.\]
+
+\subsubsection{9}\label{section-42}
+
+类最长距离定义为两类中任意两个样品距离的最大值：
+
+\[D_{\max}(C_1,C_2)=\max_{x_i\in C_1,\ x_j\in C_2}d(x_i,x_j).\]
+
+已知
+
+\[C_1=\{x_1,x_4,x_8\},\qquad
+C_2=\{x_2,x_3,x_5\}.\]
+
+从距离矩阵中取出所有跨类距离，最大的是
+
+\[d(x_1,x_5)=1.86.\]
+
+因此类 \(C_1\) 与 \(C_2\) 之间的类最长距离为
+
+\[1.86.\]
+
+\subsubsection{10}\label{section-43}
+
+五个一维样品为
+
+\[1,\ 2,\ 6,\ 8,\ 11.\]
+
+最短距离法每次合并距离最小的两类。
+
+初始分类：
+
+\[\{1\},\{2\},\{6\},\{8\},\{11\}.\]
+
+第 1 步，最短距离为 \(d(1,2)=1\)，合并：
+
+\[\{1,2\},\{6\},\{8\},\{11\}.\]
+
+第 2 步，最短距离为 \(d(6,8)=2\)，合并：
+
+\[\{1,2\},\{6,8\},\{11\}.\]
+
+第 3 步，类 \(\{6,8\}\) 与 \(\{11\}\) 的最短距离为 3，合并：
+
+\[\{1,2\},\{6,8,11\}.\]
+
+第 4 步，合并剩余两类：
+
+\[\{1,2,6,8,11\}.\]
+
+\subsubsection{11}\label{section-44}
+
+用相关系数表示相似性。最长距离法对应的类间相似系数定义为两类之间所有变量相关系数的最小值，每次合并相似系数最大的两类。
+
+初始每个变量自成一类：
+
+\[\{x_1\},\{x_2\},\{x_3\},\{x_4\},\{x_5\},\{x_6\},\{x_7\},\{x_8\}.\]
+
+根据相关矩阵逐步合并：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  最大相关系数为 \(r_{23}=0.881\)，合并 \(\{x_2,x_3\}\)。
+\end{enumerate}
+
+\[\{x_1\},\{x_2,x_3\},\{x_4\},\{x_5\},\{x_6\},\{x_7\},\{x_8\}.\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  接着合并 \(\{x_1,x_4\}\)。
+\end{enumerate}
+
+\[\{x_1,x_4\},\{x_2,x_3\},\{x_5\},\{x_6\},\{x_7\},\{x_8\}.\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  由最长距离法的类间相似系数，合并前两类：
+\end{enumerate}
+
+\[\{x_1,x_2,x_3,x_4\},\{x_5\},\{x_6\},\{x_7\},\{x_8\}.\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  合并 \(\{x_5,x_6\}\)：
+\end{enumerate}
+
+\[\{x_1,x_2,x_3,x_4\},\{x_5,x_6\},\{x_7\},\{x_8\}.\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  合并 \(\{x_5,x_6,x_7\}\)：
+\end{enumerate}
+
+\[\{x_1,x_2,x_3,x_4\},\{x_5,x_6,x_7\},\{x_8\}.\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  合并 \(\{x_5,x_6,x_7,x_8\}\)：
+\end{enumerate}
+
+\[\{x_1,x_2,x_3,x_4\},\{x_5,x_6,x_7,x_8\}.\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  最后合并为一类：
+\end{enumerate}
+
+\[\{x_1,x_2,x_3,x_4,x_5,x_6,x_7,x_8\}.\]
+
+\subsubsection{12}\label{section-45}
+
+采用聚合层次聚类中的最短距离法。初始分类为
+
+\[G_i=\{x_i\},\qquad i=1,\ldots,5.\]
+
+由距离矩阵可知，最小距离为
+
+\[d_{35}=1.\]
+
+所以先合并
+
+\[G_6=\{x_3,x_5\}.\]
+
+计算新类 \(G_6\) 与其余类的最短距离：
+
+\[D(G_6,G_1)=2,\quad D(G_6,G_2)=5,\quad D(G_6,G_4)=5.\]
+
+其余单点类距离中有
+
+\[D(G_2,G_4)=4.\]
+
+当前最小距离是 \(D(G_6,G_1)=2\)，所以合并
+
+\[G_7=\{x_1,x_3,x_5\}.\]
+
+再计算 \(G_7\) 与 \(G_2,G_4\) 的距离：
+
+\[D(G_7,G_2)=5,\qquad D(G_7,G_4)=5.\]
+
+此时 \(D(G_2,G_4)=4\) 最小，合并
+
+\[G_8=\{x_2,x_4\}.\]
+
+最后合并 \(G_7\) 与 \(G_8\)：
+
+\[G_9=\{x_1,x_2,x_3,x_4,x_5\}.\]
+
+聚类过程为
+
+\[\{x_3,x_5\}\rightarrow \{x_1,x_3,x_5\},\quad
+\{x_2,x_4\}\rightarrow
+\{x_1,x_2,x_3,x_4,x_5\}.\]
+
+\subsubsection{13}\label{section-46}
+
+五个样本为
+
+\[x_1=(0,2)',\quad x_2=(0,0)',\quad x_3=(1,0)',\quad x_4=(5,0)',\quad x_5=(5,2)'.
+\]
+
+初始中心为
+
+\[m_1^{(0)}=x_1=(0,2)',\qquad
+m_2^{(0)}=x_2=(0,0)'.
+\]
+
+第一轮，对其余样本计算到两个中心的欧氏距离平方。
+
+对 \(x_3=(1,0)'\)：
+
+\[d^2(x_3,m_1^{(0)})=5,\qquad d^2(x_3,m_2^{(0)})=1,\]
+
+所以 \(x_3\in G_2\)。
+
+对 \(x_4=(5,0)'\)：
+
+\[d^2(x_4,m_1^{(0)})=29,\qquad d^2(x_4,m_2^{(0)})=25,\]
+
+所以 \(x_4\in G_2\)。
+
+对 \(x_5=(5,2)'\)：
+
+\[d^2(x_5,m_1^{(0)})=25,\qquad d^2(x_5,m_2^{(0)})=29,\]
+
+所以 \(x_5\in G_1\)。
+
+于是
+
+\[G_1^{(1)}=\{x_1,x_5\},\qquad
+G_2^{(1)}=\{x_2,x_3,x_4\}.\]
+
+更新中心：
+
+\[m_1^{(1)}=(2.5,2.0)',\qquad
+m_2^{(1)}=(2,0)'.
+\]
+
+第二轮按新中心重新分配，仍得到
+
+\[G_1^{(2)}=\{x_1,x_5\},\qquad
+G_2^{(2)}=\{x_2,x_3,x_4\}.\]
+
+分类不再变化，算法停止。最终聚类结果为
+
+\[G_1^*=\{x_1,x_5\},\qquad
+G_2^*=\{x_2,x_3,x_4\}.\]
+
+\section{第4章作业完整步骤}\label{ux7b2c4ux7ae0ux4f5cux4e1aux5b8cux6574ux6b65ux9aa4}
+
+说明：以下按课件中主成分分析、因子分析和典型相关分析的步骤整理。涉及矩阵计算的题目保留核心计算链条和最终解释。
+
+\subsection{4.1 主成分分析}\label{ux4e3bux6210ux5206ux5206ux6790}
+
+\subsubsection{1}\label{section-47}
+
+相关矩阵为
+
+\[R=\begin{pmatrix}1&\rho\\ \rho&1\end{pmatrix},\qquad 0<\rho<1.\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  求特征值。特征方程为
+\end{enumerate}
+
+\[|\lambda I-R|
+=\begin{vmatrix}\lambda-1&-\rho\\-\rho&\lambda-1\end{vmatrix}
+=(\lambda-1+\rho)(\lambda-1-\rho)=0.\]
+
+所以
+
+\[\lambda_1=1+\rho,\qquad \lambda_2=1-\rho.\]
+
+对应单位特征向量为
+
+\[\alpha_1=\left(\frac{\sqrt2}{2},\frac{\sqrt2}{2}\right)',\qquad
+\alpha_2=\left(\frac{\sqrt2}{2},-\frac{\sqrt2}{2}\right)'.
+\]
+
+因此两个总体主成分为
+
+\[y_1=\alpha_1'x=\frac{\sqrt2}{2}x_1+\frac{\sqrt2}{2}x_2,\]
+
+\[y_2=\alpha_2'x=\frac{\sqrt2}{2}x_1-\frac{\sqrt2}{2}x_2.\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  第一主成分贡献率为
+\end{enumerate}
+
+\[\frac{\lambda_1}{\lambda_1+\lambda_2}
+=\frac{1+\rho}{2}.\]
+
+要求第一主成分贡献率至少 85\%，即
+
+\[\frac{1+\rho}{2}\ge0.85.\]
+
+解得
+
+\[\rho\ge0.70.\]
+
+又 \(0<\rho<1\)，所以
+
+\[0.70\le\rho<1.\]
+
+\subsubsection{2}\label{section-48}
+
+相关矩阵为
+
+\[R=\begin{pmatrix}
+1&\rho&\cdots&\rho\\
+\rho&1&\cdots&\rho\\
+\vdots&\vdots&\ddots&\vdots\\
+\rho&\rho&\cdots&1
+\end{pmatrix},\qquad
+-\frac1{p-1}<\rho\le1.
+\]
+
+其特征多项式可化为
+
+\[|\lambda I-R|
+=\left[\lambda-1-(p-1)\rho\right](\lambda-1+\rho)^{p-1}.\]
+
+所以特征值为
+
+\[\lambda_1=1+(p-1)\rho,\qquad
+\lambda_2=\cdots=\lambda_p=1-\rho.\]
+
+当 \(0<\rho\le1\) 时，\(\lambda_1\) 最大。对应单位特征向量为
+
+\[\alpha_1=\frac1{\sqrt p}(1,1,\ldots,1)'.\]
+
+第一主成分为
+
+\[y_1=\alpha_1'x=\frac{x_1+x_2+\cdots+x_p}{\sqrt p},\]
+
+贡献率为
+
+\[\frac{1+(p-1)\rho}{p}.\]
+
+对于重特征值 \(1-\rho\)，特征向量满足
+
+\[u_1+u_2+\cdots+u_p=0.\]
+
+可取一组正交单位向量，例如经 Gram-Schmidt 正交化后取
+
+\[\alpha_i=
+\sqrt{\frac{i-1}{i}}
+\left(\frac1{i-1},\frac1{i-1},\ldots,\frac1{i-1},-1,0,\ldots,0\right)',
+\quad i=2,\ldots,p.
+\]
+
+于是
+
+\[y_i=\alpha_i'x,\qquad i=2,\ldots,p,\]
+
+每个贡献率为
+
+\[\frac{1-\rho}{p}.\]
+
+当 \(\rho=0\) 时，\(R=I\)，所有特征值都为
+1，任意一组正交单位向量都可作为主成分方向，各主成分贡献率均为 \(1/p\)。
+
+当
+
+\[-\frac1{p-1}<\rho<0\]
+
+时，\(1-\rho>1+(p-1)\rho\)，因此前 \(p-1\) 个主成分对应特征值
+\(1-\rho\)，每个贡献率为
+
+\[\frac{1-\rho}{p},\]
+
+最后一个主成分为
+
+\[\frac{x_1+x_2+\cdots+x_p}{\sqrt p},\]
+
+贡献率为
+
+\[\frac{1+(p-1)\rho}{p}.\]
+
+\subsubsection{3}\label{section-49}
+
+协方差矩阵为
+
+\[\Sigma=\sigma^2
+\begin{pmatrix}
+1&\rho&0\\
+\rho&1&\rho\\
+0&\rho&1
+\end{pmatrix},\qquad |\rho|\le\frac{\sqrt2}{2}.
+\]
+
+特征方程为
+
+\[|\lambda I-\Sigma|
+=\left(\lambda-\sigma^2\right)
+\left(\lambda-\sigma^2-\sqrt2\sigma^2\rho\right)
+\left(\lambda-\sigma^2+\sqrt2\sigma^2\rho\right)=0.\]
+
+所以特征值为
+
+\[\lambda_1=\sigma^2(1+\sqrt2\rho),\qquad
+\lambda_2=\sigma^2,\qquad
+\lambda_3=\sigma^2(1-\sqrt2\rho).\]
+
+对应单位特征向量可取
+
+\[\alpha_1=\left(\frac12,\frac{\sqrt2}{2},\frac12\right)',\quad
+\alpha_2=\left(\frac{\sqrt2}{2},0,-\frac{\sqrt2}{2}\right)',\quad
+\alpha_3=\left(\frac12,-\frac{\sqrt2}{2},\frac12\right)'.
+\]
+
+若 \(0\le\rho\le\sqrt2/2\)，则
+
+\[\lambda_1\ge\lambda_2\ge\lambda_3,\]
+
+三个主成分为
+
+\[y_1=\frac12x_1+\frac{\sqrt2}{2}x_2+\frac12x_3,\]
+
+\[y_2=\frac{\sqrt2}{2}x_1-\frac{\sqrt2}{2}x_3,\]
+
+\[y_3=\frac12x_1-\frac{\sqrt2}{2}x_2+\frac12x_3.\]
+
+因为总方差为 \(3\sigma^2\)，贡献率分别为
+
+\[\frac{1+\sqrt2\rho}{3},\qquad
+\frac13,\qquad
+\frac{1-\sqrt2\rho}{3}.\]
+
+若 \(-\sqrt2/2\le\rho<0\)，则
+\(\lambda_3>\lambda_2>\lambda_1\)，主成分顺序应调换为
+
+\[y_1=\frac12x_1-\frac{\sqrt2}{2}x_2+\frac12x_3,\]
+
+\[y_2=\frac{\sqrt2}{2}x_1-\frac{\sqrt2}{2}x_3,\]
+
+\[y_3=\frac12x_1+\frac{\sqrt2}{2}x_2+\frac12x_3,\]
+
+贡献率分别为
+
+\[\frac{1-\sqrt2\rho}{3},\qquad
+\frac13,\qquad
+\frac{1+\sqrt2\rho}{3}.\]
+
+\subsubsection{4}\label{section-50}
+
+对协方差矩阵求特征值，按从大到小排列为
+
+\[50.4618,\quad 16.6526,\quad 3.8849,\quad 1.0007.\]
+
+总方差为
+
+\[50.4618+16.6526+3.8849+1.0007=72.0000.\]
+
+贡献率与累计贡献率为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+主成分 & 特征值 & 贡献率 & 累计贡献率 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 50.4618 & 70.09\% & 70.09\% \\
+2 & 16.6526 & 23.13\% & 93.21\% \\
+3 & 3.8849 & 5.40\% & 98.61\% \\
+4 & 1.0007 & 1.39\% & 100.00\% \\
+\end{longtable}
+}
+
+第一主成分累计贡献率为 70.09\%，小于 75\%；前两个主成分累计贡献率为
+93.21\%，大于 75\%。因此应选 2 个主成分。
+
+对应单位特征向量按答案符号取为
+
+\[\alpha_1=(0.4220,\ 0.6575,\ 0.5679,\ 0.2590)', \]
+
+\[\alpha_2=(0.7810,\ -0.2253,\ -0.4740,\ 0.3385)' .\]
+
+所以前两个主成分为
+
+\[y_1=0.422x_1+0.6575x_2+0.5679x_3+0.259x_4,\]
+
+\[y_2=0.781x_1-0.2253x_2-0.474x_3+0.3385x_4.\]
+
+\subsubsection{5}\label{section-51}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  协方差阵 \(\Sigma\) 有一个 \(p\) 重特征值 \(\lambda_1>0\)，所以
+\end{enumerate}
+
+\[\Sigma=\lambda_1 I_p.\]
+
+样本来自 \(N_p(\mu,\lambda_1I_p)\)，似然函数为
+
+\[L(\mu,\lambda_1)
+=\prod_{i=1}^n(2\pi\lambda_1)^{-p/2}
+\exp\left[-\frac1{2\lambda_1}(x_i-\mu)'(x_i-\mu)\right].\]
+
+对数似然为
+
+\[\ln L=-\frac{np}{2}\ln(2\pi)-\frac{np}{2}\ln\lambda_1
+-\frac1{2\lambda_1}\sum_{i=1}^n(x_i-\mu)'(x_i-\mu).\]
+
+对 \(\mu\) 求偏导并令零：
+
+\[\hat\mu=\bar x=\frac1n\sum_{i=1}^nx_i.\]
+
+对 \(\lambda_1\) 求偏导并令零：
+
+\[-\frac{np}{2\lambda_1}
++\frac1{2\lambda_1^2}\sum_{i=1}^n(x_i-\bar x)'(x_i-\bar x)=0.\]
+
+解得
+
+\[\hat\lambda_1=
+\frac1{np}\sum_{i=1}^n(x_i-\bar x)'(x_i-\bar x).\]
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  设 \(\Gamma=(\gamma_1,\ldots,\gamma_p)\) 是任意 \(p\) 阶正交阵。因为
+\end{enumerate}
+
+\[\Sigma=\lambda_1I_p,\]
+
+所以对任意单位向量 \(\gamma_i\)，
+
+\[\Sigma\gamma_i=\lambda_1\gamma_i.\]
+
+即 \(\gamma_1,\ldots,\gamma_p\) 都是 \(\Sigma\) 的单位特征向量。于是
+
+\[\gamma_1'x,\gamma_2'x,\ldots,\gamma_p'x\]
+
+都是 \(x\) 的主成分，也就是
+
+\[\Gamma'x\]
+
+为 \(x\) 的一组主成分。
+
+\subsubsection{6}\label{section-52}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  设 \(x\) 的协方差阵为 \(\Sigma\)，\(y\) 的协方差阵为
+\end{enumerate}
+
+\[\Sigma+\sigma^2 I,\qquad \sigma^2>0.\]
+
+必要性：若 \(a'x\) 是 \(x\) 的主成分，则 \(a\) 是 \(\Sigma\)
+的单位特征向量：
+
+\[\Sigma a=\lambda a.\]
+
+于是
+
+\[(\Sigma+\sigma^2I)a=(\lambda+\sigma^2)a.\]
+
+所以 \(a\) 也是 \(y\) 的协方差阵的单位特征向量，\(a'y\) 是 \(y\)
+的主成分。
+
+充分性：若 \(a'y\) 是 \(y\) 的主成分，则
+
+\[(\Sigma+\sigma^2I)a=\delta a.\]
+
+移项得
+
+\[\Sigma a=(\delta-\sigma^2)a.\]
+
+所以 \(a\) 也是 \(\Sigma\) 的单位特征向量，\(a'x\) 是 \(x\) 的主成分。
+
+因此 \(a'x\) 是 \(x\) 的主成分的充要条件是 \(a'y\) 是 \(y\) 的主成分。
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  给定
+\end{enumerate}
+
+\[
+\Sigma=
+\begin{pmatrix}
+\beta^2&\beta&\beta\\
+\beta&1&1\\
+\beta&1&1
+\end{pmatrix}.
+\]
+
+特征方程为
+
+\[|\lambda I-\Sigma|=\lambda^2(\lambda-\beta^2-2)=0.\]
+
+所以最大特征值为
+
+\[\lambda_1=\beta^2+2.\]
+
+对应特征向量满足
+
+\[x_1=\beta x_2,\qquad x_2=x_3.\]
+
+取特征向量
+
+\[u=(\beta,1,1)'\]
+
+并单位化，得
+
+\[a=\frac1{\sqrt{\beta^2+2}}(\beta,1,1)'.
+\]
+
+所以 \(x\) 的第一主成分为
+
+\[\xi=a'x=\frac{\beta x_1+x_2+x_3}{\sqrt{\beta^2+2}}.\]
+
+由 (1) 可知，\(y\) 的协方差阵为 \(\Sigma+\delta I\)
+时，特征向量不变，所以 \(y\) 的第一主成分为
+
+\[\eta=a'y=\frac{\beta y_1+y_2+y_3}{\sqrt{\beta^2+2}}.\]
+
+\subsection{4.2 因子分析}\label{ux56e0ux5b50ux5206ux6790}
+
+\subsubsection{7}\label{section-53}
+
+先对 6 门成绩数据标准化，并计算样本相关矩阵。按主成分法提取公共因子。
+
+根据主成分个数的选取方法，取公共因子数
+
+\[m=2.\]
+
+前 2 个公共因子的累计贡献率为
+
+\[84.87\%,\]
+
+说明它们可以解释原始变量总信息的主要部分。
+
+因子载荷矩阵为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+变量 & 因子1 & 因子2 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+数学 \(x_1\) & -0.55772 & 0.69279 \\
+物理 \(x_2\) & -0.86527 & 0.40674 \\
+化学 \(x_3\) & -0.28145 & 0.76760 \\
+语文 \(x_4\) & 0.92414 & 0.26420 \\
+历史 \(x_5\) & 0.76490 & 0.52093 \\
+英语 \(x_6\) & 0.90526 & 0.34436 \\
+\end{longtable}
+}
+
+每个因子解释的方差为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+因子 & 方差 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+因子1 & 3.39754 \\
+因子2 & 1.69436 \\
+\end{longtable}
+}
+
+由载荷矩阵可见，第一公共因子在数学、物理、化学上为负载荷，在语文、历史、英语上为正载荷，反映理科与文科方向的差异，可称为文理因子。第二公共因子在各科上大多为正载荷，反映整体学习水平，可称为智力因子。
+
+标准化变量的因子模型例如：
+
+\[x_1^*=-0.5577f_1+0.6928f_2+\varepsilon_1.\]
+
+其余变量同理。
+
+共同度为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrrrr@{}}
+\toprule\noalign{}
+变量 & \(x_1\) & \(x_2\) & \(x_3\) & \(x_4\) & \(x_5\) & \(x_6\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(h_i^2\) & 0.79100 & 0.91412 & 0.66842 & 0.92383 & 0.85644 & 0.93807 \\
+\end{longtable}
+}
+
+特殊方差由
+
+\[\sigma_i^2=1-h_i^2\]
+
+计算，得：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrrrr@{}}
+\toprule\noalign{}
+变量 & \(x_1\) & \(x_2\) & \(x_3\) & \(x_4\) & \(x_5\) & \(x_6\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+特殊方差 & 0.2090 & 0.0859 & 0.3316 & 0.0762 & 0.1436 & 0.0619 \\
+\end{longtable}
+}
+
+\subsubsection{8}\label{section-54}
+
+根据鸡骨测量变量的样本相关矩阵，先用主成分法提取因子。若取 \(m=2\)，前 2
+个因子的累计贡献率为 87.31\%，已超过 85\%。但从载荷解释看，第 3
+个因子主要反映颅骨长度的信息，因此按答案取
+
+\[m=3.\]
+
+3 个因子的累计贡献率为 94.95\%。
+
+因子载荷矩阵为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+变量 & 因子1 & 因子2 & 因子3 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x_1\) 颅骨长 & 0.74054 & 0.34997 & 0.57326 \\
+\(x_2\) 颅骨宽 & 0.60419 & 0.72058 & -0.33991 \\
+\(x_3\) 股骨长 & 0.92881 & -0.23285 & -0.07483 \\
+\(x_4\) 胫骨长 & 0.94339 & -0.17443 & -0.06700 \\
+\(x_5\) 肱骨长 & 0.94760 & -0.14282 & -0.04460 \\
+\(x_6\) 尺骨长 & 0.94467 & -0.18881 & -0.04676 \\
+\end{longtable}
+}
+
+每个因子解释的方差为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+因子 & 方差 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+因子1 & 4.4564485 \\
+因子2 & 0.7824099 \\
+因子3 & 0.4584251 \\
+\end{longtable}
+}
+
+解释如下：
+
+第一公共因子在全部变量上载荷均为正，且在 \(x_3,x_4,x_5,x_6\) 上超过
+0.92，主要反映腿骨和翅膀骨长度，可称为体格大小因子。
+
+第二公共因子在颅骨宽 \(x_2\) 上载荷最大，可称为颅骨宽度因子。
+
+第三公共因子在颅骨长 \(x_1\) 上载荷较大，可称为颅骨长度因子。
+
+因子模型为：
+
+\[x_1=0.7405f_1+0.3500f_2+0.5733f_3+\varepsilon_1,\]
+
+\[x_2=0.6042f_1+0.7206f_2-0.3399f_3+\varepsilon_2,\]
+
+\[x_3=0.9288f_1-0.2329f_2-0.0748f_3+\varepsilon_3,\]
+
+\[x_4=0.9434f_1-0.1744f_2-0.0670f_3+\varepsilon_4,\]
+
+\[x_5=0.9476f_1-0.1428f_2-0.0446f_3+\varepsilon_5,\]
+
+\[x_6=0.9447f_1-0.1888f_2-0.0468f_3+\varepsilon_6.\]
+
+共同度为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrrrr@{}}
+\toprule\noalign{}
+变量 & \(x_1\) & \(x_2\) & \(x_3\) & \(x_4\) & \(x_5\) & \(x_6\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(h_i^2\) & 0.99949 & 0.99981 & 0.92250 & 0.92489 & 0.92033 & 0.93023 \\
+\end{longtable}
+}
+
+特殊方差为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrrrr@{}}
+\toprule\noalign{}
+变量 & \(x_1\) & \(x_2\) & \(x_3\) & \(x_4\) & \(x_5\) & \(x_6\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+特殊方差 & 0.0005 & 0.0002 & 0.0775 & 0.0751 & 0.0797 & 0.0698 \\
+\end{longtable}
+}
+
+\subsection{4.3
+典型相关分析}\label{ux5178ux578bux76f8ux5173ux5206ux6790}
+
+\subsubsection{9}\label{section-55}
+
+将变量分为价格组
+
+\[x=(x_1,x_2)'\]
+
+和销量组
+
+\[y=(y_1,y_2)'.
+\]
+
+把相关矩阵分块为
+
+\[R=\begin{pmatrix}R_{11}&R_{12}\\R_{21}&R_{22}\end{pmatrix}.\]
+
+典型相关系数的平方是
+
+\[P=R_{11}^{-1}R_{12}R_{22}^{-1}R_{21}\]
+
+的特征值。由答案计算得
+
+\[\lambda_1=0.7174,\qquad \lambda_2=0.5316.\]
+
+所以样本典型相关系数为
+
+\[\rho(v_1,w_1)=\sqrt{0.7174}=0.8470,\]
+
+\[\rho(v_2,w_2)=\sqrt{0.5316}=0.7291.\]
+
+两个典型相关系数都较大，因此仅保留第一对典型变量不足以充分解释价格与销量的相关关系。
+
+第一对标准化典型变量为
+
+\[v_1^*=0.6095x_1^*+0.6901x_2^*,\]
+
+\[w_1^*=-0.2194y_1^*-0.9985y_2^*.\]
+
+\(v_1^*\)
+与牛肉、猪肉价格均正相关，且受猪肉价格影响稍大，可解释为价格指数；\(w_1^*\)
+主要受猪肉销量影响，可解释为销售指数中偏猪肉销量的方向。第一对典型变量主要反映价格指数与猪肉销量的负相关关系。
+
+第二对标准化典型变量为
+
+\[v_2^*=-0.8139x_1^*+0.7467x_2^*,\]
+
+\[w_2^*=0.9811y_1^*-0.1172y_2^*.\]
+
+\(v_2^*\) 主要反映牛肉价格与猪肉价格的相反变化，\(w_2^*\)
+主要受牛肉销量影响。因此第二对典型变量主要反映牛肉、猪肉价格结构与牛肉销量之间的关系。
+
+\subsubsection{10}\label{section-56}
+
+将相关矩阵分块：
+
+\[R_{11}=\begin{pmatrix}1&\alpha\\\alpha&1\end{pmatrix},\quad
+R_{22}=\begin{pmatrix}1&\beta\\\beta&1\end{pmatrix},\quad
+R_{12}=R_{21}=\begin{pmatrix}\gamma&\gamma\\\gamma&\gamma\end{pmatrix}.
+\]
+
+由于 \(|\alpha|<1,|\beta|<1\)，有
+
+\[R_{11}^{-1}=\frac1{1-\alpha^2}
+\begin{pmatrix}1&-\alpha\\-\alpha&1\end{pmatrix},\]
+
+\[R_{22}^{-1}=\frac1{1-\beta^2}
+\begin{pmatrix}1&-\beta\\-\beta&1\end{pmatrix}.\]
+
+计算
+
+\[P=R_{11}^{-1}R_{12}R_{22}^{-1}R_{21}
+=\frac{2\gamma^2}{(1+\alpha)(1+\beta)}
+\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+
+所以 \(P\) 的非零特征值为
+
+\[\lambda_1=\frac{4\gamma^2}{(1+\alpha)(1+\beta)}.\]
+
+因此典型相关系数为
+
+\[\rho_1=\sqrt{\lambda_1}
+=\frac{2\gamma}{\sqrt{(1+\alpha)(1+\beta)}}.\]
+
+对应的标准化特征向量可取
+
+\[a_1=\frac1{\sqrt{2(1+\alpha)}}(1,1)',\qquad
+b_1=\frac1{\sqrt{2(1+\beta)}}(1,1)'.
+\]
+
+所以一组典型相关变量为
+
+\[u_1=a_1'x=\frac{x_1+x_2}{\sqrt{2(1+\alpha)}},\]
+
+\[v_1=b_1'y=\frac{y_1+y_2}{\sqrt{2(1+\beta)}}.\]
+
+同时取相反符号也给出等价的典型变量：
+
+\[-u_1,\quad -v_1.\]
+
+\subsubsection{11}\label{section-57}
+
+将变量分为阅读能力组
+
+\[x=(x_1,x_2)'\]
+
+和数学运算能力组
+
+\[y=(y_1,y_2)'.
+\]
+
+由样本相关矩阵分块计算
+
+\[P=R_{11}^{-1}R_{12}R_{22}^{-1}R_{21}.\]
+
+答案给出的特征值为
+
+\[\lambda_1=0.1556,\qquad \lambda_2=0.0047.\]
+
+所以典型相关系数为
+
+\[\rho_1=\sqrt{0.1556}=0.3945,\qquad
+\rho_2=\sqrt{0.0047}=0.0688.\]
+
+先检验
+
+\[H_0:\Sigma_{12}=0,\]
+
+即阅读能力组与数学运算能力组是否整体不相关。Wilks \(\Lambda\) 等检验的 p
+值很小，远小于常用显著性水平，因此拒绝
+\(H_0\)，认为两组变量相关关系显著。
+
+再检验典型相关系数的显著性：
+
+第一典型相关系数检验中，似然比为 0.8404，近似 F 值为 6.18，p 值小于
+0.0001，拒绝
+
+\[H_0^{(1)}:\lambda_1=0.\]
+
+所以第一典型相关系数显著。
+
+第二典型相关系数检验中，似然比为 0.9953，近似 F 值为 0.65，p 值为
+0.4206，不能拒绝
+
+\[H_0^{(2)}:\lambda_2=0.\]
+
+所以第二典型相关系数不显著。
+
+因此主要分析第一对典型变量。第一对标准化样本典型变量为
+
+\[v_1^*=1.2568x_1^*-1.0253x_2^*,\]
+
+\[w_1^*=1.1045y_1^*-0.4527y_2^*.\]
+
+从结构相关看，\(v_1^*\) 与阅读速度 \(x_1\) 的相关较强，\(w_1^*\)
+与数学运算速度 \(y_1\)
+的相关较强。因此第一对典型变量主要反映阅读速度与数学运算速度之间的正相关关系。
+
+\end{document}
